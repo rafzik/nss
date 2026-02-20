@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Image Settings{% endblock %}
+{% block content %}
+<h1>Image Settings</h1>
+<form method="POST" class="form">
+    <label>
+        Company Logo URL (top-left)
+        <input type="url" name="logo_url" value="{{ settings.logo_url or '' }}" placeholder="https://..." />
+    </label>
+    <label>
+        Top Banner Background Image URL
+        <input type="url" name="banner_url" value="{{ settings.banner_url or '' }}" placeholder="https://..." />
+    </label>
+    <label>
+        Small Overlay Image URL (top-left of banner)
+        <input type="url" name="overlay_url" value="{{ settings.overlay_url or '' }}" placeholder="https://..." />
+    </label>
+    <div class="form-actions">
+        <button type="submit" class="btn primary">Save Settings</button>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Back</a>
+    </div>
+</form>
+{% endblock %}

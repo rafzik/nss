@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Event Details{% endblock %}
+{% block content %}
+<a href="{{ url_for('index') }}" class="back-link">&larr; Back to events</a>
+<div class="event-detail">
+    <h1>{{ event.title }}</h1>
+    <ul class="detail-list">
+        <li><strong>Date:</strong> {{ event.date }}</li>
+        <li><strong>Time:</strong> {{ event.time }}</li>
+        <li><strong>Venue:</strong> {{ event.venue }}</li>
+    </ul>
+    {% if event.description %}
+    <p class="event-desc">{{ event.description }}</p>
+    {% endif %}
+</div>
+{% endblock %}

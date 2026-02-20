@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'New' if mode == 'new' else 'Edit' }} Event{% endblock %}
+{% block content %}
+<h1>{{ 'New' if mode == 'new' else 'Edit' }} Event</h1>
+<form method="POST" class="form">
+    <label>
+        Title
+        <input type="text" name="title" value="{{ event.title if event else '' }}" required />
+    </label>
+    <label>
+        Description
+        <textarea name="description" rows="4">{{ event.description if event else '' }}</textarea>
+    </label>
+    <div class="grid-2">
+        <label>
+            Date
+            <input type="text" name="date" value="{{ event.date if event else '' }}" placeholder="YYYY-MM-DD or text" required />
+        </label>
+        <label>
+            Time
+            <input type="text" name="time" value="{{ event.time if event else '' }}" placeholder="e.g. 10:00 AM" required />
+        </label>
+    </div>
+    <label>
+        Venue
+        <input type="text" name="venue" value="{{ event.venue if event else '' }}" required />
+    </label>
+    <div class="form-actions">
+        <button type="submit" class="btn primary">Save</button>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Cancel</a>
+    </div>
+</form>
+{% endblock %}
